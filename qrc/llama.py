@@ -71,6 +71,16 @@ def parse_buffers(log_text: str) -> dict:
             "layers_on_gpu": f"{layers.group(1)}/{layers.group(2)}" if layers else None}
 
 
+def require_gpu():
+    """Fail loudly if llama.cpp can't see a CUDA device. Otherwise everything silently runs on the CPU."""
+    if CPU:
+        return
+    out = subprocess.run([exe("llama-server"), "--list-devices"], capture_output=True, text=True,
+                         encoding="utf-8", errors="replace")
+    if "CUDA" not in out.stdout + out.stderr:
+        raise RuntimeError("llama.cpp sees no CUDA device:\n" + (out.stdout + out.stderr)[-3000:])
+
+
 def measure_vram(model_path: Path, log_dir: Path, ctx: int, extra: list | None = None) -> dict:
     log_path = log_dir / f"vram-{ctx}.log"
     try:
@@ -78,7 +88,10 @@ def measure_vram(model_path: Path, log_dir: Path, ctx: int, extra: list | None =
             pass
     except LoadError as e:
         return {"fits": False, "error": str(e), **parse_buffers(log_path.read_text(errors="replace"))}
-    return {"fits": True, **parse_buffers(log_path.read_text(errors="replace"))}
+    res = parse_buffers(log_path.read_text(errors="replace"))
+    if not res["total_mib"]:
+        raise RuntimeError(f"no CUDA0 buffer sizes in {log_path}; the log format may have changed")
+    return {"fits": True, **res}
 
 
 def bench(model_path: Path, reps: int = 3) -> dict:

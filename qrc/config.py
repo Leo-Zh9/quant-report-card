@@ -63,7 +63,10 @@ class Model:
         return MODELS_DIR / self.slug
 
     def path(self, quant: str) -> Path:
-        return self.dir / self.quants[quant]
+        name = self.quants[quant]
+        if quant == self.reference and "BF16" in name:
+            name = name.replace("BF16", "F16-from-BF16")
+        return self.dir / name
 
     def quality_dir(self) -> Path:
         return RESULTS / self.slug / "quality"

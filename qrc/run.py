@@ -1,4 +1,5 @@
 import json
+import subprocess
 import time
 from datetime import date
 
@@ -6,7 +7,7 @@ from huggingface_hub import hf_hub_download
 
 from . import llama
 from .client import chat, run_all
-from .config import Model, gpu, llama_build
+from .config import Model, exe, gpu, llama_build
 from .suites import SUITES, load
 
 KLD_CHUNKS = 40
@@ -16,9 +17,19 @@ VRAM_CTX = (8192, 32768)
 
 
 def download(m: Model, quant: str):
-    if not m.path(quant).exists():
-        print(f"  downloading {m.quants[quant]}", flush=True)
-        hf_hub_download(m.repo, m.quants[quant], local_dir=m.dir)
+    target = m.path(quant)
+    if target.exists():
+        return
+    src = m.quants[quant]
+    print(f"  downloading {src}", flush=True)
+    hf_hub_download(m.repo, src, local_dir=m.dir)
+    if target.name != src:
+        # BF16 reference -> F16 copy: Turing GPUs (T4, RTX 20xx) have no BF16 math, and BF16 fits in
+        # F16 exactly except for values below F16's normal range, which a model's weights don't use.
+        print(f"  converting {src} -> {target.name}", flush=True)
+        subprocess.run([exe("llama-quantize"), str(m.dir / src), str(target), "F16"], check=True,
+                       capture_output=True)
+        (m.dir / src).unlink()
 
 
 def _record(path, base: dict):
@@ -73,6 +84,7 @@ def _order(m: Model, quants):
 
 def quality(m: Model, quants=None, suites=None, force=False, cleanup=False, limit=None, chunks=KLD_CHUNKS):
     """KL divergence vs the reference and the task suites. GPU-independent up to kernel noise."""
+    llama.require_gpu()
     g, build = gpu(), llama_build()
     out = m.quality_dir()
     suites = suites or list(SUITES)
@@ -103,6 +115,7 @@ def quality(m: Model, quants=None, suites=None, force=False, cleanup=False, limi
 
 def speed(m: Model, quants=None, force=False, cleanup=False):
     """VRAM at fixed contexts (llama.cpp's own buffer accounting) and llama-bench throughput."""
+    llama.require_gpu()
     g, build = gpu(), llama_build()
     out = m.speed_dir(g["slug"])
     for q in _order(m, quants):

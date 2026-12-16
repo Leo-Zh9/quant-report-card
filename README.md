@@ -33,6 +33,7 @@ Quality is reported as the % of the full-precision score each quant keeps. I als
 Ground rules:
 
 - Greedy decoding, thinking off, same prompts for every quant. Thinking mode would be more accurate but makes a full ladder take days instead of hours.
+- The full-precision reference is the BF16 release converted to F16, since Turing GPUs like the T4 have no BF16 math. Model weights sit well inside F16's range, so the copy is lossless in practice.
 - Quants come from one uploader per model (named on the model page), as people actually download them. I don't requantize.
 - The subsets are frozen in `data/` with a fixed seed, so numbers stay comparable across models and over time.
 - ~100 items per suite means about ±4 points of noise on a single suite. Overall and flips are steadier. Read small gaps as ties.
