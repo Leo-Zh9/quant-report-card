@@ -83,6 +83,7 @@ def require_gpu():
 
 def measure_vram(model_path: Path, log_dir: Path, ctx: int, extra: list | None = None) -> dict:
     log_path = log_dir / f"vram-{ctx}.log"
+    extra = (extra or []) + ["-lv", "4"]  # llama-server hides the per-buffer load lines below verbosity 4
     try:
         with server(model_path, log_path, ctx=ctx, full_offload=True, extra=extra):
             pass
