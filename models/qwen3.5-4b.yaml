@@ -1,0 +1,23 @@
+name: Qwen3.5-4B
+slug: qwen3.5-4b
+repo: unsloth/Qwen3.5-4B-GGUF
+released: 2026-03-02
+params: 4B dense
+license: Apache-2.0
+reference: BF16
+# non-thinking mode: answers stay short enough to grade a full ladder in one sitting
+server_args: [--reasoning, "off"]
+chat_template_kwargs: {enable_thinking: false}
+quants:
+  BF16: Qwen3.5-4B-BF16.gguf
+  Q8_0: Qwen3.5-4B-Q8_0.gguf
+  Q6_K: Qwen3.5-4B-Q6_K.gguf
+  Q5_K_M: Qwen3.5-4B-Q5_K_M.gguf
+  UD-Q4_K_XL: Qwen3.5-4B-UD-Q4_K_XL.gguf
+  Q4_K_M: Qwen3.5-4B-Q4_K_M.gguf
+  IQ4_XS: Qwen3.5-4B-IQ4_XS.gguf
+  Q3_K_M: Qwen3.5-4B-Q3_K_M.gguf
+  UD-IQ3_XXS: Qwen3.5-4B-UD-IQ3_XXS.gguf
+  UD-Q2_K_XL: Qwen3.5-4B-UD-Q2_K_XL.gguf
+  UD-IQ2_M: Qwen3.5-4B-UD-IQ2_M.gguf
+  UD-IQ2_XXS: Qwen3.5-4B-UD-IQ2_XXS.gguf

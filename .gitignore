@@ -1,0 +1,9 @@
+data/cache/
+results/**/logs/
+__pycache__/
+*.pyc
+.venv/
+*.gguf
+*.bin
+results.zip
+.pytest_cache/
