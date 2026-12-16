@@ -35,7 +35,7 @@ def get(url: str) -> bytes:
 
 def write(name: str, rows: list):
     DATA.mkdir(exist_ok=True)
-    with open(DATA / f"{name}.jsonl", "w", encoding="utf-8") as f:
+    with open(DATA / f"{name}.jsonl", "w", encoding="utf-8", newline="\n") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     print(f"{name}: {len(rows)} items")
