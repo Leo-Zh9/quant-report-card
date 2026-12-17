@@ -1,0 +1,57 @@
+{
+ "model": "Qwen3.5-4B",
+ "quant": "IQ4_XS",
+ "file": "Qwen3.5-4B-IQ4_XS.gguf",
+ "reference": false,
+ "size_gb": 2.48,
+ "kld": {
+  "ppl": 8.776738,
+  "ppl_ratio": 1.021043,
+  "kld_mean": 0.032432,
+  "kld_p99": 0.261343,
+  "kld_max": 5.225927,
+  "same_top_p": 91.686
+ },
+ "kld_env": {
+  "gpu": "Tesla T4",
+  "llama_cpp": "b13350 (557d16642)",
+  "chunks": 40
+ },
+ "updated": "2026-12-16",
+ "tasks": {
+  "coding": {
+   "score": 87.5,
+   "n": 80,
+   "seconds": 154
+  },
+  "math": {
+   "score": 90.83,
+   "n": 120,
+   "seconds": 158
+  },
+  "reasoning": {
+   "score": 92.5,
+   "n": 120,
+   "seconds": 272
+  },
+  "longctx": {
+   "score": 100.0,
+   "n": 36,
+   "seconds": 218
+  },
+  "tools": {
+   "score": 96.25,
+   "n": 80,
+   "seconds": 69
+  },
+  "instruct": {
+   "score": 77.5,
+   "n": 80,
+   "seconds": 197
+  }
+ },
+ "tasks_env": {
+  "gpu": "Tesla T4",
+  "llama_cpp": "b13350 (557d16642)"
+ }
+}
