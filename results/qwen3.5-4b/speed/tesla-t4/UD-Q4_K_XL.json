@@ -1,0 +1,43 @@
+{
+ "model": "Qwen3.5-4B",
+ "quant": "UD-Q4_K_XL",
+ "gpu": {
+  "name": "Tesla T4",
+  "vram_mib": 15360,
+  "driver": "580.178.04",
+  "slug": "tesla-t4"
+ },
+ "llama_cpp": "b13350 (557d16642)",
+ "vram": {
+  "8192": {
+   "fits": true,
+   "buffers_mib": {
+    "model": 2766.74,
+    "KV": 256.0,
+    "RS": 50.25,
+    "compute": 82.02
+   },
+   "total_mib": 3155.0,
+   "layers_on_gpu": "33/33"
+  },
+  "32768": {
+   "fits": true,
+   "buffers_mib": {
+    "model": 2766.74,
+    "KV": 1024.0,
+    "RS": 50.25,
+    "compute": 106.02
+   },
+   "total_mib": 3947.0,
+   "layers_on_gpu": "33/33"
+  }
+ },
+ "updated": "2026-12-16",
+ "bench": {
+  "ngl": 99,
+  "pp512": 1752.1,
+  "pp512_sd": 23.3,
+  "tg128": 61.3,
+  "tg128_sd": 0.1
+ }
+}

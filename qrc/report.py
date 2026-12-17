@@ -132,6 +132,8 @@ def model_page(m: Model, rows: list, data: dict) -> str:
              f"**Verdict:** {verdict(rows)}", ""]
     if m.notes:
         lines += [m.notes, ""]
+    if (RESULTS / m.slug / "README.md").exists():
+        lines += [f"[Run provenance and limitations](../results/{m.slug}/README.md)", ""]
     head = ["Quant", "GB", "VRAM 8k", "VRAM 32k"]
     for g in gpus.values():
         head += [f"tok/s {g}", f"prefill {g}"]

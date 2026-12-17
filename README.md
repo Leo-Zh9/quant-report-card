@@ -9,7 +9,9 @@ So for each notable release I run every common quant through the same harness, o
 Recommended quant per VRAM budget: the smallest file within 1 point of the best quality that fits, leaving 0.5 GB for the desktop, at 8k context. "Quality drops at" is the largest quant that keeps under 95% of full-precision task scores overall, or under 85% on any single suite, since one broken skill (say, tool calling) is what bites in practice. Click a model for the full table.
 
 <!-- report:start -->
-_First model in progress._
+| Model | Released | Params | 6 GB | 8 GB | 12 GB | 16 GB | 24 GB | Quality drops at |
+|---|---|---|---|---|---|---|---|---|
+| [Qwen3.5-4B](reports/qwen3.5-4b.md) | 2026-03-02 | 4B dense | Q4_K_M | Q4_K_M | Q4_K_M | Q4_K_M | Q4_K_M | UD-IQ3_XXS |
 <!-- report:end -->
 
 ## What I measure
